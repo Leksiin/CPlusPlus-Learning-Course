@@ -157,7 +157,7 @@ int main()
         for (int j = 0; j < uniq.size(); j++)
             if (uniq[j] == v[i])
                 now = 1;
-        if (!now)
+        if (now == 0)
             uniq.push_back(v[i]);
     }
     cout << "Уникальные: ";
