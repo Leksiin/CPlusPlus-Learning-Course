@@ -68,7 +68,10 @@ int main()
     cin >> shift;
     for (int i = 0; i < str2.length(); i++)
     {
-        str2[i] = str2[i] + shift;
+        if (str2[i] + shift > 'я')
+            str2[i] = str2[i] + shift - 64;
+        else
+            str2[i] = str2[i] + shift;
     }
     cout << "\nВывод: " << str2 << "\n";
 
@@ -79,6 +82,7 @@ int main()
     if (str3.length() != 3)
     {
         cout << "\nОШИБКА: Пароль должен быть из трёх символов!\n";
+        return 0;
     }
     for (char c1 = 'a'; c1 <= 'z'; c1++)
     {
