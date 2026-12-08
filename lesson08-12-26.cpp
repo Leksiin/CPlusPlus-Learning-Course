@@ -2,7 +2,76 @@
 #include <Windows.h>
 #include <string>
 #include <vector>
+#include <algorithm>
 using namespace std;
+//struct Date
+//{
+//    int day,month,year;
+//};
+//struct Student
+//{
+//    string name;
+//    int age;
+//    Date birthday;
+//    void print()
+//    {
+//        cout << "Имя: " << name << "\n" << "Возраст: " << age << "\n" << "Дата рождения: " << birthday.day << "/" << birthday.month << "/" << birthday.year;
+//    }
+//    int operator+(const Student& st) const
+//    {
+//        return age + st.age;
+//    }
+//    bool operator==(const Student& st) const
+//    {
+//        return age == st.age;
+//    }
+//};
+//struct Point
+//{
+//    int x;
+//    int y;
+//    Point(int x, int y) : x(x), y(y) {}
+//    void print()
+//    {
+//        cout << "(" << x << "," << y << ")";
+//    }
+//};
+
+struct Student
+{
+    string name;
+    int age;
+    string group;
+    int course;
+    void print()
+    {
+        cout << "Имя: " << name << "\nВозраст: " << age << "\nГруппа: " << group << "\nКурс: " << course << "\n\n";
+    }
+};
+
+struct Point
+{
+    int x;
+    int y;
+    int z;
+    Point operator+(const Point& p) const
+    {
+        return Point{ x + p.x, y + p.y, z + p.z };
+    }
+    Point operator-(const Point& p) const
+    {
+        return Point{ x - p.x, y - p.y, z - p.z };
+    }
+    Point operator*(const Point& p) const
+    {
+        return Point{ x * p.x, y * p.y, z * p.z };
+    }
+    void print()
+    {
+        cout << "( " << x << ", " << y << ", " << z << ")\n";
+    }
+};
+
 int main()
 {
     /*string str = "gfdgdfgdfgfdgdfg";
@@ -127,71 +196,134 @@ int main()
     //2. Сохранить в массиве только уникальные ячейки (т.е. без повторений).
     //3. Вывести пересечение двух массивов.
 
-    int n;
-    vector<int> v;
-    cout << "Введите количество чисел в массиве: ";
-    cin >> n;
-    for (int i = 0; i < n; i++)
-    {
-        int x;
-        cout << "Введите число массива: ";
-        cin >> x;
-        v.push_back(x);
-    }
+    //int n;
+    //vector<int> v;
+    //cout << "Введите количество чисел в массиве: ";
+    //cin >> n;
+    //for (int i = 0; i < n; i++)
+    //{
+    //    int x;
+    //    cout << "Введите число массива: ";
+    //    cin >> x;
+    //    v.push_back(x);
+    //}
 
-    vector<int> bez5;
-    for (int i = 0; i < v.size(); i++)
-    {
-        if (v[i] != 5)
-            bez5.push_back(v[i]);
-    }
-    cout << "Без 5: ";
-    for (int i = 0; i < bez5.size(); i++)
-        cout << bez5[i] << " ";
-    cout << "\n";
+    //vector<int> bez5;
+    //for (int i = 0; i < v.size(); i++)
+    //{
+    //    if (v[i] != 5)
+    //        bez5.push_back(v[i]);
+    //}
+    //cout << "Без 5: ";
+    //for (int i = 0; i < bez5.size(); i++)
+    //    cout << bez5[i] << " ";
+    //cout << "\n";
+    //
+    //vector<int> uniq;
+    //for (int i = 0; i < v.size(); i++)
+    //{
+    //    int now = 0;
+    //    for (int j = 0; j < uniq.size(); j++)
+    //        if (uniq[j] == v[i])
+    //            now = 1;
+    //    if (now == 0)
+    //        uniq.push_back(v[i]);
+    //}
+    //cout << "Уникальные: ";
+    //for (int i = 0; i < uniq.size(); i++)
+    //    cout << uniq[i] << " ";
+    //cout << "\n";
+
+    //int m;
+    //vector<int> b;
+    //cout << "\nВведите количество чисел второго массива: ";
+    //cin >> m;
+    //for (int i = 0; i < m; i++)
+    //{
+    //    int x;
+    //    cout << "Введите число массива: ";
+    //    cin >> x;
+    //    b.push_back(x);
+    //}
+    //vector<int> cross;
+    //for (int i = 0; i < v.size(); i++)
+    //{
+    //    int havevi = 0;
+    //    for (int j = 0; j < b.size(); j++)
+    //        if (b[j] == v[i])
+    //            havevi = 1;
+    //    int nowcross = 0;
+    //    for (int j = 0; j < cross.size(); j++)
+    //        if (cross[j] == v[i])
+    //            nowcross = 1;
+    //    if ((havevi == 1) && (nowcross == 0))
+    //        cross.push_back(v[i]);
+    //}
+    //cout << "Пересечение: ";
+    //for (int i = 0; i < cross.size(); i++)
+    //    cout << cross[i] << " ";
+    //cout << "\n";
     
-    vector<int> uniq;
-    for (int i = 0; i < v.size(); i++)
-    {
-        int now = 0;
-        for (int j = 0; j < uniq.size(); j++)
-            if (uniq[j] == v[i])
-                now = 1;
-        if (now == 0)
-            uniq.push_back(v[i]);
-    }
-    cout << "Уникальные: ";
-    for (int i = 0; i < uniq.size(); i++)
-        cout << uniq[i] << " ";
-    cout << "\n";
+    /*Date b = { 8,10,2007 };
+    Student st1{ "Иван",20,b };
+    Student st2{ "Петр",16,19,12,2010 };
+    vector<Student> students = {{"Ваня",20,10,12,2004}, {"Ваня",20,10,12,2004}, {"Ваня",20,10,12,2004}, st1,st2};
+    students[0] == students[1];*/
+    //st1.birthday.day = 8;
+    //st1.birthday.month = 10;
+    //st1.birthday.year = 2007;
+    //st1.print();
+    /*Point p(10,10);
+    Point p1(20, 20);
+    Point p2{10,20};
+    p.x = 10;
+    p.y = 10;
+    p.print();*/
 
-    int m;
-    vector<int> b;
-    cout << "\nВведите количество чисел второго массива: ";
-    cin >> m;
-    for (int i = 0; i < m; i++)
+    //1. Создать структуру Student и 3 ее объекта заполнить и вывести.
+    //2. Создать структуру Point(x,y,z) Сделать операторы сложения, вычитания, умножения между структурами.
+    //3. Бесконечное создание объектов структуры и их заполнения.
+
+    // 1.
+    Student st1{ "Артем",17,"РПО-1",2 };
+    Student st2{ "Алексей",18,"РПО-1",2 };
+    Student st3{ "Кирилл",19,"ГД-2",3 };
+    st1.print();
+    st2.print();
+    st3.print();
+    // 2.
+    Point p1, p2;
+    cout << "Введите координаты первой точки (x,y,z): ";
+    cin >> p1.x >> p1.y >> p1.z;
+    cout << "Введите координаты второй точки (x,y,z): ";
+    cin >> p2.z >> p2.y >> p2.z;
+    Point sum = p1 + p2;
+    Point diff = p1 - p2;
+    Point mult = p1 * p2;
+    cout << "\nСумма: "; sum.print();
+    cout << "Вычитание: "; diff.print();
+    cout << "Умножение: "; mult.print();
+
+    vector<Student> students;
+    while (true)
     {
-        int x;
-        cout << "Введите число массива: ";
-        cin >> x;
-        b.push_back(x);
+        Student st;
+        cout << "\nВведите имя: ";
+        cin >> st.name;
+        cout << "Введите возраст: ";
+        cin >> st.age;
+        cout << "Введите группу: ";
+        cin >> st.group;
+        cout << "Введите курс: ";
+        cin >> st.course;
+        students.push_back(st);
+        cout << "\nПродолжить? (1 - да, 0 - нет): ";
+        int again;
+        cin >> again;
+        if (again == 0)
+            break;
     }
-    vector<int> cross;
-    for (int i = 0; i < v.size(); i++)
-    {
-        int havevi = 0;
-        for (int j = 0; j < b.size(); j++)
-            if (b[j] == v[i])
-                havevi = 1;
-        int nowcross = 0;
-        for (int j = 0; j < cross.size(); j++)
-            if (cross[j] == v[i])
-                nowcross = 1;
-        if ((havevi == 1) && (nowcross == 0))
-            cross.push_back(v[i]);
-    }
-    cout << "Пересечение: ";
-    for (int i = 0; i < cross.size(); i++)
-        cout << cross[i] << " ";
-    cout << "\n";
+    cout << "\nВсе студенты:\n\n";
+    for (int i = 0; i < students.size(); i++)
+        students[i].print();
 }
